@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model G Test Results</title>
+<style>
+  :root {
+    --bg: #fbfaf8;
+    --fg: #1b1b18;
+    --muted: #6b6558;
+    --card: #ffffff;
+    --border: #e6e1d8;
+    --accent: #a8431e;
+    --accent2: #2c5f6f;
+    --good: #2c6e49;
+    --bad: #a8431e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #171614;
+      --fg: #ece9e1;
+      --muted: #a39d8e;
+      --card: #211f1b;
+      --border: #38352c;
+      --accent: #e0825a;
+      --accent2: #6fb8cf;
+      --good: #6fcf97;
+      --bad: #e0825a;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #171614; --fg: #ece9e1; --muted: #a39d8e; --card: #211f1b;
+    --border: #38352c; --accent: #e0825a; --accent2: #6fb8cf; --good: #6fcf97; --bad: #e0825a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 0 16px 80px;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; }
+  header { padding: 48px 0 24px; border-bottom: 1px solid var(--border); margin-bottom: 32px; }
+  h1 { font-size: 1.9rem; margin: 0 0 8px; letter-spacing: -0.02em; }
+  .sub { color: var(--muted); max-width: 640px; font-size: 1.02rem; }
+  h2 { font-size: 1.3rem; margin: 48px 0 6px; border-bottom: 2px solid var(--accent); padding-bottom: 8px; display: inline-block; }
+  h3 { font-size: 1.05rem; margin: 28px 0 8px; color: var(--accent2); }
+  p { max-width: 70ch; }
+  .meta { color: var(--muted); font-size: 0.88rem; margin-bottom: 20px; }
+  table { border-collapse: collapse; width: 100%; margin: 16px 0 28px; font-size: 0.92rem; background: var(--card); border: 1px solid var(--border); }
+  th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+  th { background: color-mix(in srgb, var(--accent2) 10%, var(--card)); font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+  .num { font-variant-numeric: tabular-nums; text-align: right; }
+  .good { color: var(--good); font-weight: 600; }
+  .bad { color: var(--bad); font-weight: 600; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 20px 22px; margin: 16px 0 28px;
+  }
+  .card p:last-child { margin-bottom: 0; }
+  figure { margin: 20px 0 32px; }
+  figure img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border); display: block; }
+  figcaption { color: var(--muted); font-size: 0.85rem; margin-top: 8px; max-width: 70ch; }
+  .findings { list-style: none; padding: 0; margin: 20px 0 32px; }
+  .findings li {
+    padding: 14px 18px; margin-bottom: 10px; border-left: 3px solid var(--accent);
+    background: var(--card); border-radius: 0 8px 8px 0; font-size: 0.96rem;
+  }
+  .findings li b { color: var(--accent); }
+  .tag { display:inline-block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em;
+    color: var(--muted); border: 1px solid var(--border); border-radius: 4px; padding: 1px 6px; margin-left: 6px; }
+  a { color: var(--accent2); }
+  footer { color: var(--muted); font-size: 0.85rem; margin-top: 56px; border-top: 1px solid var(--border); padding-top: 20px; }
+  code { background: color-mix(in srgb, var(--muted) 15%, var(--card)); padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Model G — Test Results, Readably</h1>
+  <p class="sub">The same findings that live in <code>docs/*.md</code> and <code>results/*.json</code>,
+  laid out as tables and charts instead of raw numbers. Every figure below comes directly from
+  <code>results/</code> — nothing here is re-simulated or touched up for presentation.</p>
+</header>
+
+<h2>Three headline results</h2>
+<ul class="findings">
+  <li><b>It's a dissipative structure, not an energy source.</b> Drop the drive below threshold and the
+    entire 328-peak lattice collapses to zero within 10 time units — and stays at zero. Every self-healing
+    and energy-extraction result below is a property of a <i>fed</i> structure. <span class="tag">TEST_56</span></li>
+  <li><b>No entrainment, even at resonance.</b> A traveling forcing wave tuned exactly to the lattice's own
+    wavelength produces zero measured translation across three full laps. <span class="tag">TEST_51</span></li>
+  <li><b>The near-threshold scaling law isn't a Model G quirk — and the system built to break it, did.</b>
+    Three unrelated pattern-forming systems obey the same amplitude ~ √μ law near their bifurcation
+    thresholds (one matching a hand-derived coefficient to within 0.1%); a fourth, engineered to violate
+    the law's own precondition, fails it exactly as predicted. <span class="tag">TEST_47, 57-60</span></li>
+</ul>
+
+<h2>Part 1 — characterizing Model G (TEST_41-56)</h2>
+
+<h3>How far past threshold before it breaks down? (TEST_47)</h3>
+<table>
+<thead><tr><th>FRAC (B/B<sub>crit</sub>)</th><th class="num">peaks</th><th class="num">mean spacing</th>
+<th class="num">irregularity</th><th class="num">amplitude</th></tr></thead>
+<tbody>
+<tr><td>1.05 (baseline)</td><td class="num">328</td><td class="num">3.049</td><td class="num">4.3%</td><td class="num">19.37</td></tr>
+<tr><td>1.2</td><td class="num">376</td><td class="num">2.659</td><td class="num">5.4%</td><td class="num">22.87</td></tr>
+<tr><td>1.5</td><td class="num">440</td><td class="num">2.273</td><td class="num">6.5%</td><td class="num">27.63</td></tr>
+<tr><td>2.0</td><td class="num">496</td><td class="num">2.015</td><td class="num">11.8%</td><td class="num">33.87</td></tr>
+<tr><td>3.0</td><td class="num">420</td><td class="num">2.382</td><td class="num">16.3%</td><td class="num">43.93</td></tr>
+<tr><td>5.0</td><td class="num">455</td><td class="num">2.197</td><td class="num">19.9%</td><td class="num">62.91</td></tr>
+</tbody>
+</table>
+<figure>
+  <img src="gallery/01_frac_sweep.png" alt="FRAC sweep lattice snapshots">
+  <figcaption>Fig. 1 — locked lattice at each FRAC value, from <code>results/test47_frac*.json</code>. No fragmentation into separate domains at any amplitude tested, up to 5x threshold.</figcaption>
+</figure>
+
+<h3>Pushing the forcing amplitude 200x past baseline (TEST_52)</h3>
+<table>
+<thead><tr><th class="num">forcing amplitude</th><th class="num">correlation to original pattern</th><th class="num">peaks held</th><th>diverged?</th></tr></thead>
+<tbody>
+<tr><td class="num">2</td><td class="num">0.950</td><td class="num">328</td><td class="good">no</td></tr>
+<tr><td class="num">5</td><td class="num">0.930</td><td class="num">328</td><td class="good">no</td></tr>
+<tr><td class="num">10</td><td class="num">0.886</td><td class="num">328</td><td class="good">no</td></tr>
+<tr><td class="num">25</td><td class="num">0.236</td><td class="num">328</td><td class="good">no</td></tr>
+<tr><td class="num">50</td><td class="num">0.033</td><td class="num">328</td><td class="good">no</td></tr>
+<tr><td class="num">100</td><td class="num">0.030</td><td class="num">328</td><td class="good">no</td></tr>
+</tbody>
+</table>
+<div class="card">
+<p>Peak count survives at <i>every</i> amplitude up to 200x baseline and the system never diverges.
+Past ~20x, correlation to the original pattern collapses — but that's reorganization into a
+<i>different</i> 328-peak arrangement, not fragmentation or breakdown.</p>
+</div>
+<figure>
+  <img src="gallery/02_forcing_amplitude_sweep.png" alt="forcing amplitude sweep">
+  <figcaption>Fig. 2 — from <code>results/test52_amp*.json</code>.</figcaption>
+</figure>
+
+<h3>Drawing energy off the lattice while it runs (TEST_54, TEST_55)</h3>
+<table>
+<thead><tr><th>load</th><th class="num">κ</th><th class="num">cumulative extracted</th><th class="num">peaks held</th><th>degradation?</th></tr></thead>
+<tbody>
+<tr><td>light</td><td class="num">0.05</td><td class="num">267.4</td><td class="num">328</td><td class="good">none</td></tr>
+<tr><td>medium</td><td class="num">0.15</td><td class="num">2307.0</td><td class="num">328</td><td class="good">none</td></tr>
+<tr><td>heavy</td><td class="num">0.40</td><td class="num">14549.3</td><td class="num">328</td><td class="good">none</td></tr>
+<tr><td>oscillating (750 units, 3 cycles)</td><td class="num">0.15 ± 0.9</td><td class="num">7791.2</td><td class="num">328</td><td class="good">none</td></tr>
+</tbody>
+</table>
+<figure>
+  <img src="gallery/05_load_extraction_tests.png" alt="load extraction tests">
+  <figcaption>Fig. 3 — constant and oscillating load, from <code>results/test54_*.json</code> and <code>test55_result.json</code>. Extraction scales ~κ² with zero degradation at any load tested, as long as the drive stays on.</figcaption>
+</figure>
+
+<h3>Turning the drive off (TEST_56 — the decisive control)</h3>
+<div class="card">
+<p>50 time units supercritical (B = 31.546), then B dropped to 15.022 (half of B<sub>crit</sub>) for 300
+more. <b class="bad">Within 10 time units: amplitude → ~0, peak count 328 → 0. Stayed at exactly zero
+for the remaining ~290 units.</b> This is the direct, numerical answer to whether the lattice is a
+standalone energy source: no. It is entirely dependent on the external drive — closer in kind to a
+flame or a whirlpool than to anything resembling free energy.</p>
+</div>
+<figure>
+  <img src="gallery/06_feed_off_collapse.png" alt="feed off collapse">
+  <figcaption>Fig. 4 — from <code>results/test56_result.json</code>.</figcaption>
+</figure>
+
+<h2>Part 2 — the universality thread (TEST_47, 57-60)</h2>
+<p>Does Model G's near-threshold amplitude scaling belong to Model G specifically, or to a much wider
+class of pattern-forming equations? Three independent solvers, built from scratch and each verified
+against its own linear stability theory, plus a fourth built specifically to break the claim.</p>
+
+<table>
+<thead><tr><th>system</th><th>bifurcation type</th><th>check performed</th><th>result</th></tr></thead>
+<tbody>
+<tr><td>Model G</td><td>supercritical Turing</td><td>fit amp ~ √μ near threshold, extrapolate to 5x</td><td class="good">holds (TEST_47)</td></tr>
+<tr><td>Brusselator</td><td>supercritical Turing</td><td>same procedure, independent 2-species system</td><td class="good">holds (TEST_57)</td></tr>
+<tr><td>Swift-Hohenberg</td><td>supercritical Turing</td><td>check against an exact hand-derived coefficient</td><td class="good">0.8156 vs. 0.8165 predicted (−0.10%) (TEST_59)</td></tr>
+<tr><td>Subcritical Swift-Hohenberg (SH35)</td><td><b>subcritical</b> Turing</td><td>negative control — engineered to violate the law's precondition</td><td class="bad">fails exactly as predicted: jump + hysteresis, not a smooth curve (TEST_60)</td></tr>
+</tbody>
+</table>
+
+<figure>
+  <img src="gallery/13_universality_four_systems.png" alt="four system universality comparison">
+  <figcaption>Fig. 5 — all four systems, real data. Three obey √μ; the fourth (engineered to be
+  subcritical) sits at exactly zero up through threshold, then jumps — and the same control
+  parameter produces two different stable outcomes depending only on initial condition
+  (bistability), confirmed directly in <code>results/sh35_tests_result.json</code>.</figcaption>
+</figure>
+
+<div class="card">
+<p><b>What's established physics vs. what was actually verified here:</b> the √μ scaling law itself is
+textbook amplitude-equation theory from the 1960s–70s, not a discovery. What's specific to this project
+is the verification chain — building four independent solvers, deriving a prediction for each
+<i>before</i> running it, and checking whether the real numbers landed where theory said they should,
+including the one case engineered to make the law fail. See <code>docs/UNIVERSALITY_SUMMARY.md</code>
+for the full version of this distinction.</p>
+</div>
+
+<footer>
+  Generated from the project's own result files — see <a href="README.md">README.md</a> for the full
+  repository layout, or <code>docs/</code> for the per-test write-ups this page summarizes.
+</footer>
+
+</div>
+</body>
+</html>

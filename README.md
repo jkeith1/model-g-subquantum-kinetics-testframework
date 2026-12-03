@@ -13,6 +13,37 @@ built specifically to try to break the project's own central claim.
 Judge it by what's in the code and the result files, not by this
 paragraph.
 
+## Cliff notes
+
+Prefer tables and charts to JSON? **[results.html](results.html)** has
+the same findings laid out readably, with every figure pulled straight
+from `results/`.
+
+![Four pattern-forming systems: three obey a square-root amplitude law near their threshold, one engineered to violate it fails exactly as predicted](gallery/13_universality_four_systems.png)
+
+- **It's a dissipative structure, not an energy source.** Drop the
+  drive below threshold and the entire 328-peak lattice collapses to
+  zero within 10 time units — and stays there. Every self-healing and
+  energy-extraction result below is a property of a *fed* structure
+  (TEST_56).
+- **No entrainment, even at resonance.** A traveling forcing wave tuned
+  exactly to the lattice's own wavelength produces zero measured
+  translation across three full laps (TEST_51).
+- **Survives forcing up to ~20x baseline; reorganizes rather than
+  breaks beyond that.** Peak count holds at every amplitude tested, up
+  to 200x baseline, and the system never diverges (TEST_52).
+- **Energy can be drawn off indefinitely, as long as the drive stays
+  on.** Constant and oscillating extraction both ran with zero
+  degradation (TEST_54, TEST_55).
+- **The near-threshold scaling law isn't a Model G quirk — and the
+  system built to break it, did.** Three independent pattern-forming
+  systems (Model G, Brusselator, Swift-Hohenberg) obey the same
+  amplitude~√μ law near their own thresholds — one matching a
+  hand-derived coefficient to within 0.1% — and a fourth, engineered
+  specifically to violate the law's precondition, fails it exactly as
+  theory predicts: a discrete jump and confirmed bistability instead
+  of a smooth curve (TEST_47, 57-60, pictured above).
+
 ## How this is organized (chronological, three phases)
 
 ```
