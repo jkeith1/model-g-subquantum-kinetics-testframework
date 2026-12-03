@@ -1,0 +1,27 @@
+
+######## L=850.0  N=3400 ########
+  locked at t=200.0: npeaks=280, mean_spacing=3.0357, wall=124s
+  [single] final npeaks=280  (started from 280)  wall=118s
+  [far] final npeaks=278  (started from 280)  wall=118s
+
+######## L=950.0  N=3800 ########
+  locked at t=200.0: npeaks=311, mean_spacing=3.0547, wall=136s
+  [single] final npeaks=311  (started from 311)  wall=141s
+  [far] final npeaks=311  (started from 311)  wall=137s
+
+######## L=1050.0  N=4200 ########
+  locked at t=200.0: npeaks=347, mean_spacing=3.0259, wall=143s
+  [single] final npeaks=346  (started from 347)  wall=154s
+  [far] final npeaks=346  (started from 347)  wall=152s
+
+######## L=1100.0  N=4400 ########
+  locked at t=200.0: npeaks=364, mean_spacing=3.0220, wall=141s
+  [single] final npeaks=363  (started from 364)  wall=150s
+  [far] final npeaks=364  (started from 364)  wall=151s
+
+======== SUMMARY ========
+L=   850  npeaks= 280  spacing=3.0357  single_healed_to= 280  far_healed_to= 278  lost_peak=True
+L=   950  npeaks= 311  spacing=3.0547  single_healed_to= 311  far_healed_to= 311  lost_peak=False
+L=  1050  npeaks= 347  spacing=3.0259  single_healed_to= 346  far_healed_to= 346  lost_peak=True
+L=  1100  npeaks= 364  spacing=3.0220  single_healed_to= 363  far_healed_to= 364  lost_peak=False
+ALL DONE

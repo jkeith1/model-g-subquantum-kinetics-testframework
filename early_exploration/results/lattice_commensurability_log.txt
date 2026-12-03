@@ -1,0 +1,27 @@
+=== building locked lattice, L=900.0 N=3600 ===
+locked at t=200.0: npeaks=296, mean_spacing=3.0405, wall=126s
+=== branch 'L900_single', defects at [450.0] ===
+  [L900_single] t=  25.0  npeaks=296
+  [L900_single] t=  50.0  npeaks=296
+  [L900_single] t=  75.0  npeaks=296
+  [L900_single] t= 100.0  npeaks=296
+  [L900_single] t= 125.0  npeaks=296
+  [L900_single] t= 150.0  npeaks=296
+  [L900_single] t= 175.0  npeaks=296
+  [L900_single] t= 200.0  npeaks=296
+  [L900_single] t= 225.0  npeaks=296
+  [L900_single] t= 250.0  npeaks=296
+  [L900_single] done, wall=155s
+=== branch 'L900_far', defects at [350.0, 580.0] ===
+  [L900_far] t=  25.0  npeaks=296
+  [L900_far] t=  50.0  npeaks=296
+  [L900_far] t=  75.0  npeaks=296
+  [L900_far] t= 100.0  npeaks=296
+  [L900_far] t= 125.0  npeaks=296
+  [L900_far] t= 150.0  npeaks=296
+  [L900_far] t= 175.0  npeaks=296
+  [L900_far] t= 200.0  npeaks=296
+  [L900_far] t= 225.0  npeaks=296
+  [L900_far] t= 250.0  npeaks=296
+  [L900_far] done, wall=155s
+ALL DONE

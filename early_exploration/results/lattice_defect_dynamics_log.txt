@@ -1,0 +1,51 @@
+=== building locked lattice ===
+locked at t=200.0: npeaks=328, wall=145s
+=== branch 'single', defects at [500.0] ===
+  [single] t=  25.0  npeaks=328
+  [single] t=  50.0  npeaks=328
+  [single] t=  75.0  npeaks=328
+  [single] t= 100.0  npeaks=328
+  [single] t= 125.0  npeaks=328
+  [single] t= 150.0  npeaks=328
+  [single] t= 175.0  npeaks=328
+  [single] t= 200.0  npeaks=328
+  [single] t= 225.0  npeaks=328
+  [single] t= 250.0  npeaks=328
+  [single] done, wall=184s
+=== branch 'close', defects at [480.0, 530.0] ===
+  [close] t=  25.0  npeaks=328
+  [close] t=  50.0  npeaks=328
+  [close] t=  75.0  npeaks=328
+  [close] t= 100.0  npeaks=328
+  [close] t= 125.0  npeaks=328
+  [close] t= 150.0  npeaks=328
+  [close] t= 175.0  npeaks=328
+  [close] t= 200.0  npeaks=328
+  [close] t= 225.0  npeaks=328
+  [close] t= 250.0  npeaks=328
+  [close] done, wall=175s
+=== branch 'medium', defects at [460.0, 560.0] ===
+  [medium] t=  25.0  npeaks=328
+  [medium] t=  50.0  npeaks=327
+  [medium] t=  75.0  npeaks=327
+  [medium] t= 100.0  npeaks=327
+  [medium] t= 125.0  npeaks=327
+  [medium] t= 150.0  npeaks=327
+  [medium] t= 175.0  npeaks=327
+  [medium] t= 200.0  npeaks=327
+  [medium] t= 225.0  npeaks=327
+  [medium] t= 250.0  npeaks=327
+  [medium] done, wall=176s
+=== branch 'far', defects at [400.0, 650.0] ===
+  [far] t=  25.0  npeaks=328
+  [far] t=  50.0  npeaks=327
+  [far] t=  75.0  npeaks=327
+  [far] t= 100.0  npeaks=327
+  [far] t= 125.0  npeaks=327
+  [far] t= 150.0  npeaks=327
+  [far] t= 175.0  npeaks=327
+  [far] t= 200.0  npeaks=327
+  [far] t= 225.0  npeaks=327
+  [far] t= 250.0  npeaks=327
+  [far] done, wall=173s
+ALL DONE

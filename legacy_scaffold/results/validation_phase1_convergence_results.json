@@ -1,0 +1,26 @@
+{
+  "time_step": {
+    "tested_values": [
+      0.001,
+      0.0005,
+      0.0002,
+      0.0001
+    ],
+    "converged": false,
+    "max_change_percent": 99.99979782035592
+  },
+  "spatial_resolution": {
+    "tested_values": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "converged": false,
+    "max_change_percent": 49614277.24952183
+  },
+  "interpretation": {
+    "time_step": "Results show SENSITIVITY to dt (need finer timestep)",
+    "resolution": "Results show SENSITIVITY to resolution (need finer grid)"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "timestamp": "2026-10-05T21:04:27.847825",
+  "test_results": {
+    "pattern_formation": {
+      "self_organized": true,
+      "G_std_initial": 0.10696728525474603,
+      "G_std_final": 0.7080640266341808,
+      "G_std_growth_percent": 561.9444673648618,
+      "threshold": 0.01
+    },
+    "alpha_sensitivity": {
+      "monotonic_increasing": true,
+      "alpha_values": [
+        0.1,
+        0.3,
+        0.5,
+        0.7,
+        0.9
+      ],
+      "G_stds": [
+        0.07195785911997482,
+        0.08173534172237314,
+        0.09158299081432698,
+        0.10148038159763847,
+        0.11141425857846213
+      ]
+    },
+    "scale_invariance": {
+      "scale_invariant": true,
+      "grid_sizes": [
+        32,
+        64,
+        128
+      ],
+      "G_stds": [
+        0.09145221661465049,
+        0.09158299081432698,
+        0.09226144302893353
+      ]
+    }
+  }
+}

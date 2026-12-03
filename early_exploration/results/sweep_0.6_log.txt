@@ -1,0 +1,2 @@
+kick=+0.600  t= 100.5  DECAYED  max=0.01680
+wall time: 44.7s

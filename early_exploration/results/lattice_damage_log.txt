@@ -1,0 +1,28 @@
+=== Phase 1: rebuild the locked lattice ===
+locked lattice at t=200.0: npeaks=328, wall=143s
+damaged 119 grid points (29.8 units)
+=== Phase 2: branch 'unfed' (feed=False) ===
+  [unfed] t=  30.0  npeaks=328  gap_frac=0.0060  kicks=0
+  [unfed] t=  60.0  npeaks=328  gap_frac=0.0070  kicks=0
+  [unfed] t=  90.0  npeaks=328  gap_frac=0.0075  kicks=0
+  [unfed] t= 120.0  npeaks=328  gap_frac=0.0065  kicks=0
+  [unfed] t= 150.0  npeaks=328  gap_frac=0.0050  kicks=0
+  [unfed] t= 180.0  npeaks=328  gap_frac=0.0060  kicks=0
+  [unfed] t= 210.0  npeaks=328  gap_frac=0.0063  kicks=0
+  [unfed] t= 240.0  npeaks=328  gap_frac=0.0070  kicks=0
+  [unfed] t= 270.0  npeaks=328  gap_frac=0.0070  kicks=0
+  [unfed] t= 300.0  npeaks=328  gap_frac=0.0080  kicks=0
+  [unfed] done, wall=218s
+=== Phase 2: branch 'fed' (feed=True) ===
+  [fed] t=  30.0  npeaks=328  gap_frac=0.0060  kicks=0
+  [fed] t=  60.0  npeaks=328  gap_frac=0.0070  kicks=0
+  [fed] t=  90.0  npeaks=328  gap_frac=0.0077  kicks=1
+  [fed] t= 120.0  npeaks=328  gap_frac=0.0065  kicks=1
+  [fed] t= 150.0  npeaks=328  gap_frac=0.0050  kicks=2
+  [fed] t= 180.0  npeaks=328  gap_frac=0.0060  kicks=2
+  [fed] t= 210.0  npeaks=328  gap_frac=0.0063  kicks=2
+  [fed] t= 240.0  npeaks=328  gap_frac=0.0070  kicks=3
+  [fed] t= 270.0  npeaks=328  gap_frac=0.0070  kicks=3
+  [fed] t= 300.0  npeaks=328  gap_frac=0.0080  kicks=4
+  [fed] done, wall=220s
+ALL DONE

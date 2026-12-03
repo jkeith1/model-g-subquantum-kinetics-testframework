@@ -1,0 +1,124 @@
+{
+  "timestamp": "2026-10-05T21:01:08.243109",
+  "summary": {
+    "total_tests": 16,
+    "passed": 11,
+    "failed": 5,
+    "warned": 0,
+    "publication_confidence": "LOW"
+  },
+  "results": [
+    {
+      "category": "Reproducibility",
+      "test": "Same seed \u2192 identical results",
+      "status": "PASS",
+      "details": "All 3 runs identical: True",
+      "timestamp": "2026-10-05T21:01:00.491876"
+    },
+    {
+      "category": "Reproducibility",
+      "test": "Different seeds \u2192 different but consistent",
+      "status": "FAIL",
+      "details": "Seeds vary but means within 1%: False",
+      "timestamp": "2026-10-05T21:01:00.905001"
+    },
+    {
+      "category": "Stability",
+      "test": "Time step convergence (dt=[0.0001, 0.00015, 0.0002])",
+      "status": "PASS",
+      "details": "All dt values converge: True",
+      "timestamp": "2026-10-05T21:01:03.557768"
+    },
+    {
+      "category": "Stability",
+      "test": "No NaN/Inf during 5000 steps",
+      "status": "PASS",
+      "details": "Run completed without divergence: True",
+      "timestamp": "2026-10-05T21:01:04.308880"
+    },
+    {
+      "category": "Stability",
+      "test": "Clipping not needed (values stay bounded)",
+      "status": "PASS",
+      "details": "Max value reached: 2.16e+00",
+      "timestamp": "2026-10-05T21:01:04.511041"
+    },
+    {
+      "category": "Robustness",
+      "test": "A parameter \u00b15% \u2192 results shift < 5%",
+      "status": "FAIL",
+      "details": "A sensitivity acceptable: False",
+      "timestamp": "2026-10-05T21:01:04.874475"
+    },
+    {
+      "category": "Robustness",
+      "test": "B around bifurcation \u2192 X_std increases monotonically",
+      "status": "PASS",
+      "details": "B sensitivity monotonic: True (vals: ['0.0343', '0.0343', '0.0344'])",
+      "timestamp": "2026-10-05T21:01:05.216306"
+    },
+    {
+      "category": "Physics",
+      "test": "Subcritical stable, supercritical unstable",
+      "status": "FAIL",
+      "details": "Subcritical std=0.041015, Supercritical std=0.043980",
+      "timestamp": "2026-10-05T21:01:05.707195"
+    },
+    {
+      "category": "Physics",
+      "test": "Perturbations decay toward equilibrium",
+      "status": "FAIL",
+      "details": "Perturbation decays: False",
+      "timestamp": "2026-10-05T21:01:06.059801"
+    },
+    {
+      "category": "Physics",
+      "test": "Total field energy stays bounded",
+      "status": "PASS",
+      "details": "Max energy: 1.85e+04",
+      "timestamp": "2026-10-05T21:01:06.662394"
+    },
+    {
+      "category": "Edge Cases",
+      "test": "Uniform field at equilibrium \u2192 no spontaneous growth",
+      "status": "PASS",
+      "details": "Max change per step: 1.76e-04",
+      "timestamp": "2026-10-05T21:01:06.799704"
+    },
+    {
+      "category": "Edge Cases",
+      "test": "Large initial perturbation \u2192 stays finite",
+      "status": "PASS",
+      "details": "Handled extreme IC: True",
+      "timestamp": "2026-10-05T21:01:06.924539"
+    },
+    {
+      "category": "Edge Cases",
+      "test": "Larger diffusion \u2192 more damping (smaller std)",
+      "status": "FAIL",
+      "details": "Normal D: std=0.0344, Large D: std=nan",
+      "timestamp": "2026-10-05T21:01:07.147649"
+    },
+    {
+      "category": "Data Integrity",
+      "test": "Same input \u2192 identical output (deterministic)",
+      "status": "PASS",
+      "details": "Deterministic: True",
+      "timestamp": "2026-10-05T21:01:07.387332"
+    },
+    {
+      "category": "Data Integrity",
+      "test": "5 runs with same parameters \u2192 consistent results",
+      "status": "PASS",
+      "details": "Mean=2.012479, Std=0.00e+00 (0.000%)",
+      "timestamp": "2026-10-05T21:01:08.003068"
+    },
+    {
+      "category": "Data Integrity",
+      "test": "All values finite and non-negative",
+      "status": "PASS",
+      "details": "All finite: True, X \u2208 [2.00e+00, 2.21e+00]",
+      "timestamp": "2026-10-05T21:01:08.240081"
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: model-g
+
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: model-g-config
+  namespace: model-g
+data:
+  run.sh: |
+    #!/bin/bash
+    set -e
+    echo "Starting Model G simulation on $(hostname)"
+    echo "Parameters: A=${A}, B=${B}, alpha=${ALPHA}, beta=${BETA}"
+    
+    python /app/model_g_sim.py \
+      --steps ${STEPS:-20000} \
+      --grid-size ${GRID_SIZE:-256} \
+      --A ${A:-2.0} \
+      --B ${B:-5.6} \
+      --alpha ${ALPHA:-0.5} \
+      --beta ${BETA:-0.2} \
+      --D-X ${D_X:-0.01} \
+      --D-Y ${D_Y:-0.10} \
+      --D-G ${D_G:-0.001} \
+      --dt ${DT:-0.001} \
+      --output /results \
+      --save-interval ${SAVE_INTERVAL:-1000}
+    
+    echo "Simulation complete. Results in /results"
+    ls -lah /results/
+
+---
+# Single simulation job
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: model-g-single
+  namespace: model-g
+spec:
+  ttlSecondsAfterFinished: 86400  # Keep job for 24 hours
+  backoffLimit: 1
+  template:
+    metadata:
+      labels:
+        app: model-g
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: model-g
+        image: model-g:latest
+        imagePullPolicy: IfNotPresent
+        
+        # Resource requests/limits
+        resources:
+          requests:
+            cpu: "2"
+            memory: "4Gi"
+          limits:
+            cpu: "4"
+            memory: "8Gi"
+        
+        # Environment variables
+        env:
+        - name: A
+          value: "2.0"
+        - name: B
+          value: "5.6"
+        - name: ALPHA
+          value: "0.5"
+        - name: BETA
+          value: "0.2"
+        - name: D_X
+          value: "0.01"
+        - name: D_Y
+          value: "0.10"
+        - name: D_G
+          value: "0.001"
+        - name: DT
+          value: "0.001"
+        - name: STEPS
+          value: "20000"
+        - name: GRID_SIZE
+          value: "256"
+        - name: SAVE_INTERVAL
+          value: "1000"
+        
+        # Volume mounts
+        volumeMounts:
+        - name: results
+          mountPath: /results
+        - name: config
+          mountPath: /app/run.sh
+          subPath: run.sh
+      
+      volumes:
+      - name: results
+        emptyDir: {}
+      - name: config
+        configMap:
+          name: model-g-config
+          defaultMode: 0755
+
+---
+# Parameter sweep job (runs multiple simulations)
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: model-g-sweep
+  namespace: model-g
+spec:
+  ttlSecondsAfterFinished: 604800  # Keep for 7 days
+  backoffLimit: 2
+  parallelism: 3  # Run 3 simulations in parallel
+  completions: 9  # Total 9 simulations
+  template:
+    metadata:
+      labels:
+        app: model-g-sweep
+    spec:
+      restartPolicy: OnFailure
+      containers:
+      - name: model-g
+        image: model-g:latest
+        imagePullPolicy: IfNotPresent
+        
+        resources:
+          requests:
+            cpu: "2"
+            memory: "4Gi"
+          limits:
+            cpu: "4"
+            memory: "8Gi"
+        
+        # Each job gets a different parameter set via JOB_COMPLETION_INDEX
+        env:
+        - name: JOB_INDEX
+          value: "$(cat /var/run/secrets/kubernetes.io/pod/labels/batch.kubernetes.io/job-completion-index)"
+        
+        # Run different parameter combinations
+        command:
+        - /bin/bash
+        - -c
+        - |
+          case ${JOB_COMPLETION_INDEX:-0} in
+            0)
+              ALPHA=0.1; B=5.1; ;;
+            1)
+              ALPHA=0.1; B=5.6; ;;
+            2)
+              ALPHA=0.1; B=6.1; ;;
+            3)
+              ALPHA=0.5; B=5.1; ;;
+            4)
+              ALPHA=0.5; B=5.6; ;;
+            5)
+              ALPHA=0.5; B=6.1; ;;
+            6)
+              ALPHA=1.0; B=5.1; ;;
+            7)
+              ALPHA=1.0; B=5.6; ;;
+            8)
+              ALPHA=1.0; B=6.1; ;;
+          esac
+          
+          python /app/model_g_sim.py \
+            --steps 20000 \
+            --A 2.0 \
+            --B ${B} \
+            --alpha ${ALPHA} \
+            --beta 0.2 \
+            --output /results
+        
+        volumeMounts:
+        - name: results
+          mountPath: /results
+      
+      volumes:
+      - name: results
+        emptyDir: {}
+
+---
+# Persistent volume for long-term storage
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: model-g-results
+  namespace: model-g
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 50Gi
+  storageClassName: standard
+
+---
+# Service to expose results
+apiVersion: v1
+kind: Service
+metadata:
+  name: model-g-results
+  namespace: model-g
+spec:
+  type: ClusterIP
+  selector:
+    app: model-g
+  ports:
+  - protocol: TCP
+    port: 8080
+    targetPort: 8080

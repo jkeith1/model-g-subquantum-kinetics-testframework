@@ -1,0 +1,2 @@
+kick=-0.200  t= 500.0  SURVIVED to T=500.0  max=2.0105  min=-0.1706  kicks=9
+wall time: 184.0s

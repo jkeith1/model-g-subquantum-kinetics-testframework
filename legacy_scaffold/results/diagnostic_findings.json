@@ -1,0 +1,7 @@
+{
+  "seed_issue": "LOW VARIABILITY: 0.00% CV",
+  "A_sensitivity": "MODERATE: \u00b15.2% for \u00b15% parameter change",
+  "bifurcation": "PARTIAL: Supercritical correct, but subcritical shows activity",
+  "perturbation": "PARTIAL: Some transient growth before decay",
+  "diffusion": "UNEXPECTED: Larger diffusion shows more activity"
+}
